@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Dating App</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #ff4d6d;
+      color: white;
+    }
+    .card {
+      background: white;
+      color: black;
+      padding: 20px;
+      margin: 50px auto;
+      width: 300px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .like { background: green; color: white; }
+    .dislike { background: red; color: white; }
+  </style>
+</head>
+
+<body>
+
+<h1>❤️ Dating App</h1>
+
+<div class="card">
+  <img id="profilePic" src="https://via.placeholder.com/150" width="100%">
+  <h2 id="name">User Name</h2>
+  <button class="like" onclick="like()">Like ❤️</button>
+  <button class="dislike" onclick="next()">Next ❌</button>
+</div>
+
+<script>
+const users = [
+  {name: "Ayesha", pic: "https://i.pravatar.cc/300?img=1"},
+  {name: "Ali", pic: "https://i.pravatar.cc/300?img=2"},
+  {name: "Sara", pic: "https://i.pravatar.cc/300?img=3"}
+];
+
+let index = 0;
+
+function showUser() {
+  document.getElementById("name").innerText = users[index].name;
+  document.getElementById("profilePic").src = users[index].pic;
+}
+
+function like() {
+  alert("Matched ❤️ with " + users[index].name);
+  next();
+}
+
+function next() {
+  index = (index + 1) % users.length;
+  showUser();
+}
+
+showUser();
+</script>
+
+</body>
+</html>
